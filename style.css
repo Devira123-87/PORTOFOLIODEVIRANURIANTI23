@@ -30,6 +30,11 @@ img {
     max-width: 100%;
 }
 
+::selection {
+    background: rgba(115, 105, 240, 0.22);
+    color: var(--text);
+}
+
 a {
     color: inherit;
     text-decoration: none;
@@ -85,12 +90,32 @@ textarea {
 .site-nav a {
     color: var(--muted);
     font-weight: 500;
+    position: relative;
     transition: color 0.25s ease, transform 0.25s ease;
 }
 
 .site-nav a:hover,
 .site-nav a.active {
     color: var(--primary);
+    transform: translateY(-1px);
+}
+
+.site-nav a::after {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: -6px;
+    width: 100%;
+    height: 2px;
+    background: var(--primary);
+    transform: scaleX(0);
+    transform-origin: center;
+    transition: transform 0.25s ease;
+}
+
+.site-nav a:hover::after,
+.site-nav a.active::after {
+    transform: scaleX(1);
 }
 
 /* ================= HERO ================= */
@@ -170,11 +195,12 @@ textarea {
     border-radius: 16px;
     padding: 14px 26px;
     font-weight: 700;
-    transition: transform 0.25s ease, background-color 0.25s ease, color 0.25s ease;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, color 0.25s ease;
 }
 
 .button:hover {
     transform: translateY(-2px);
+    box-shadow: 0 12px 24px rgba(115, 105, 240, 0.18);
 }
 
 .animate-up {
@@ -215,6 +241,8 @@ textarea {
     border: 1px solid rgba(255, 255, 255, 0.08);
     backdrop-filter: blur(14px);
     padding: 18px;
+    animation: float 6s ease-in-out infinite;
+    will-change: transform;
 }
 
 .hero-image {
@@ -274,6 +302,8 @@ textarea {
     border-radius: 28px;
     overflow: hidden;
     box-shadow: 0 20px 52px rgba(15, 23, 42, 0.06);
+    animation: float 7s ease-in-out infinite;
+    will-change: transform;
 }
 
 .about-image-card img {
@@ -307,6 +337,13 @@ textarea {
     border: 1px solid rgba(111, 92, 246, 0.12);
     border-radius: 22px;
     padding: 16px 18px;
+    transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
+}
+
+.feature-card:hover {
+    transform: translateY(-3px);
+    background: #f3f0ff;
+    box-shadow: 0 10px 24px rgba(115, 105, 240, 0.08);
 }
 
 .feature-icon {
@@ -346,6 +383,13 @@ textarea {
     display: flex;
     flex-direction: column;
     gap: 16px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    will-change: transform;
+}
+
+.portfolio-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 18px 44px rgba(15, 23, 42, 0.1);
 }
 
 .portfolio-tag {
@@ -382,6 +426,12 @@ textarea {
     color: var(--primary);
     font-weight: 700;
     margin-top: 12px;
+    transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.card-link:hover {
+    color: #4c3df1;
+    transform: translateX(4px);
 }
 
 /* ================= SKILLS ================= */
@@ -404,10 +454,11 @@ textarea {
     box-shadow: 0 14px 35px rgba(15, 23, 42, 0.05);
     text-align: center;
     transition: transform 0.25s ease, box-shadow 0.25s ease;
+    will-change: transform;
 }
 
 .skill-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-6px);
     box-shadow: 0 20px 50px rgba(15, 23, 42, 0.1);
 }
 
@@ -735,6 +786,12 @@ textarea {
     border-radius: 28px;
     padding: 24px;
     box-shadow: 0 24px 60px rgba(15, 23, 42, 0.08);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+
+.contact-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 28px 68px rgba(15, 23, 42, 0.12);
 }
 
 .contact-card h3 {
@@ -846,6 +903,16 @@ textarea {
     to {
         opacity: 1;
         transform: translateY(0);
+    }
+}
+
+@keyframes float {
+    0%,
+    100% {
+        transform: translateY(0px);
+    }
+    50% {
+        transform: translateY(-8px);
     }
 }
 

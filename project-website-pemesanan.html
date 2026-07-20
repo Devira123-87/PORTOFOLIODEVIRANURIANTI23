@@ -5,6 +5,43 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Perpustakaan Digital | Devira Nurianti</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        /* Button styling to match the portfolio look */
+        .button{
+            display:inline-block;
+            padding:10px 16px;
+            border-radius:999px;
+            text-decoration:none;
+            font-weight:600;
+            transition:opacity .18s ease, transform .18s ease, box-shadow .18s ease;
+        }
+        .button.primary{
+            background:linear-gradient(135deg, #7c3aed, #6366f1);
+            color:#ffffff;
+            border:1px solid transparent;
+            box-shadow:0 10px 24px rgba(99, 102, 241, 0.22);
+        }
+        .button.secondary{
+            background:#f7f6ff;
+            color:#5b49f5;
+            border:1px solid rgba(99, 102, 241, 0.18);
+        }
+        .button:hover{
+            opacity:.96;
+            transform:translateY(-1px);
+            box-shadow:0 12px 28px rgba(99, 102, 241, 0.18);
+        }
+        /* keep nav links readable */
+        .site-nav a{
+            color:#5b49f5;
+            text-decoration:none;
+            margin-left:12px;
+        }
+        .site-nav a.active{
+            color:#5b49f5;
+            font-weight:700;
+        }
+    </style>
 </head>
 
 <body>

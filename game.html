@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fruit & Veggie Adventure | Devira Nurianti</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        body{
+            margin:0;
+            font-family: 'Poppins', sans-serif;
+            background:#f7f5ff;
+            color:#1e1e1e;
+        }
+
+        .container{
+            width:90%;
+            max-width:1300px;
+            margin:auto;
+        }
+
+        /* HEADER */
+
+        .site-header{
+            background:#fff;
+            padding:20px 0;
+            border-bottom:1px solid #eee;
+        }
+
+        .header-inner{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .brand-title{
+            font-size:28px;
+            font-weight:700;
+        }
+
+        .brand-subtitle{
+            color:#666;
+            font-size:15px;
+        }
+
+        .site-nav{
+            display:flex;
+            gap:30px;
+        }
+
+        .site-nav a{
+            text-decoration:none;
+            color:#444;
+            font-weight:500;
+        }
+
+        .site-nav a.active{
+            color:#6c4df6;
+        }
+
+        /* HERO */
+
+        .project-hero{
+            padding:80px 0;
+        }
+
+        .project-hero-grid{
+            display:grid;
+            grid-template-columns:0.9fr 1.1fr;
+            gap:50px;
+            align-items:center;
+        }
+
+        .project-badge{
+            display:inline-block;
+            padding:10px 20px;
+            border-radius:50px;
+            background:#e8ddff;
+            color:#6c4df6;
+            font-weight:600;
+            margin-bottom:25px;
+        }
+
+        .project-hero h1{
+            font-size:64px;
+            line-height:1.1;
+            margin-bottom:25px;
+        }
+
+        .project-lead{
+            color:#555;
+            line-height:1.9;
+            font-size:18px;
+        }
+
+        .hero-actions{
+            margin-top:35px;
+            display:flex;
+            gap:20px;
+        }
+
+        .button{
+            padding:16px 28px;
+            border-radius:14px;
+            text-decoration:none;
+            font-weight:600;
+            transition:.3s;
+        }
+
+        .button.primary{
+            background:linear-gradient(135deg, #7c3aed, #6366f1);
+            color:#fff;
+            box-shadow:0 10px 24px rgba(99, 102, 241, 0.22);
+        }
+
+        .button.secondary{
+            background:#f7f6ff;
+            color:#5b49f5;
+            border:1px solid rgba(99, 102, 241, 0.18);
+        }
+
+        .button:hover{
+            transform:translateY(-1px);
+            box-shadow:0 12px 28px rgba(99, 102, 241, 0.18);
+        }
+
+        /* IMAGE PANEL */
+
+        .project-preview-panel{
+            position:relative;
+            background:#efebff;
+            padding:28px;
+            border-radius:35px;
+            box-shadow:0 12px 34px rgba(0,0,0,0.08);
+            overflow:hidden;
+            max-width:760px;
+            margin:auto;
+        }
+
+        .project-preview-slider{
+            display:flex;
+            gap:20px;
+            overflow-x:auto;
+            padding-bottom:12px;
+            scroll-snap-type:x mandatory;
+            scroll-snap-padding:0 28px;
+            scroll-behavior:smooth;
+            -webkit-overflow-scrolling:touch;
+            touch-action: pan-x;
+        }
+
+        .project-preview-slider::-webkit-scrollbar {
+            height: 10px;
+        }
+
+        .project-preview-slider::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.35);
+            border-radius: 999px;
+        }
+
+        .slide-card{
+            min-width:420px;
+            width:420px;
+            flex:0 0 auto;
+            border-radius:24px;
+            overflow:hidden;
+            background:#fff;
+            box-shadow:0 18px 40px rgba(15,23,42,0.06);
+            scroll-snap-align:center;
+            scroll-snap-stop:always;
+        }
+
+        .slide-card img{
+            width:100%;
+            height:260px;
+            object-fit:cover;
+            display:block;
+        }
+
+        .project-image-caption{
+            margin-top:18px;
+            color:#555;
+            font-size:0.95rem;
+            text-align:right;
+            font-weight:600;
+        }
+
+        .slider-button {
+            position:absolute;
+            top:50%;
+            transform:translateY(-50%);
+            width:44px;
+            height:44px;
+            border:none;
+            border-radius:50%;
+            background:rgba(255,255,255,0.9);
+            box-shadow:0 10px 24px rgba(15,23,42,0.14);
+            color:#4f3ff6;
+            font-size:1.1rem;
+            cursor:pointer;
+            z-index:2;
+        }
+
+        .slider-button.prev {
+            left:18px;
+        }
+
+        .slider-button.next {
+            right:18px;
+        }
+
+        .slider-button:hover {
+            transform:translateY(-50%) scale(1.04);
+        }
+
+        /* DETAIL */
+
+        .project-section{
+            padding:60px 0 100px;
+        }
+
+        .project-info-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:30px;
+        }
+
+        .project-text,
+        .project-feature-card{
+            background:#fff;
+            padding:35px;
+            border-radius:25px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .project-text h2,
+        .project-feature-card h3{
+            margin-top:0;
+            color:#6c4df6;
+        }
+
+        .project-text p{
+            line-height:1.9;
+            color:#555;
+        }
+
+        .project-feature-card ul{
+            padding-left:20px;
+            line-height:2;
+            color:#555;
+        }
+
+        .project-list{
+            display:flex;
+            flex-direction:column;
+            gap:25px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:992px){
+
+            .project-hero-grid,
+            .project-info-grid{
+                grid-template-columns:1fr;
+            }
+
+            .project-hero h1{
+                font-size:42px;
+            }
+
+        }
+
+    </style>
+
+</head>
+<body>
+
+<header class="site-header">
+
+    <div class="container header-inner">
+
+        <div class="brand">
+            <div class="brand-title">Fruit & Veggie Adventure</div>
+            <div class="brand-subtitle">Unity Android Game | Edukasi Buah & Sayuran</div>
+        </div>
+
+        <nav class="site-nav">
+            <a href="index.html#home">Home</a>
+            <a href="index.html#portfolio" class="active">Portofolio</a>
+            <a href="index.html#contact">Kontak</a>
+        </nav>
+
+    </div>
+
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="project-hero">
+
+        <div class="container project-hero-grid">
+
+            <div>
+
+                <div class="project-badge">
+                    Game Development Project
+                </div>
+
+                <h1>
+                    Fruit & Veggie Adventure
+                </h1>
+
+                <p class="project-lead">
+                    Fruit & Veggie Adventure merupakan game edukasi berbasis Android yang dikembangkan menggunakan Unity Engine dan bahasa pemrograman C#. Game ini dirancang untuk membantu anak-anak mengenal berbagai jenis buah dan sayuran melalui permainan interaktif yang menyenangkan. Pemain akan menjelajahi area permainan, mencari objek sesuai misi, serta memperoleh pengalaman belajar yang menarik.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="index.html#portfolio" class="button secondary">
+                        Kembali ke Portofolio
+                    </a>
+
+                    <a href="#play" class="button primary">
+                        Mainkan Game
+                    </a>
+
+                    <a href="#details" class="button secondary">
+                        Detail Proyek
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="project-preview-panel">
+                <button class="slider-button prev" type="button" aria-label="Sebelumnya">←</button>
+                <button class="slider-button next" type="button" aria-label="Berikutnya">→</button>
+                <div class="project-preview-slider" id="previewSlider">
+                    <div class="slide-card">
+                        <img src="images/game 17.jpg" alt="Screenshot utama Fruit & Veggie Adventure" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/game6.jpg" alt="Menu utama Fruit & Veggie Adventure" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/game 1.jpg" alt="Gameplay Fruit & Veggie Adventure" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/game 5.jpg" alt="Karakter dan buah-sayur" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/game 6.jpg" alt="Level gameplay Fruit & Veggie Adventure" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/game 3.jpg" alt="Objek buah dan sayuran dalam game" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/game 4.jpg" alt="Tampilan misi Fruit & Veggie Adventure" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/game 2.jpg" alt="Menu dan antarmuka game" />
+                    </div>
+               
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- DETAIL -->
+    <section id="details" class="project-section">
+
+        <div class="container">
+
+            <div class="project-info-grid">
+
+                <div class="project-text">
+
+                    <h2>Ringkasan Proyek</h2>
+
+                    <p>
+                        Fruit & Veggie Adventure adalah game edukasi yang bertujuan meningkatkan pengetahuan anak mengenai buah dan sayuran. Game ini memiliki beberapa menu seperti Belajar dan Cari Buah. Pada menu Belajar, pengguna dapat melihat informasi mengenai buah dan sayuran, sedangkan pada menu Cari Buah pemain harus menemukan objek sesuai misi yang diberikan. Setelah seluruh misi selesai, pemain akan mendapatkan tampilan kemenangan sebagai bentuk apresiasi.
+                    </p>
+
+                </div>
+
+                <div class="project-list">
+
+                    <div class="project-feature-card">
+
+                        <h3>Fitur Game</h3>
+
+                        <ul>
+                            <li>Menu Utama yang sederhana dan mudah digunakan.</li>
+                            <li>Menu Belajar untuk mengenal berbagai buah dan sayuran.</li>
+                            <li>Mode permainan Cari Buah dengan sistem misi.</li>
+                            <li>Karakter pemain yang dapat bergerak menggunakan tombol arah.</li>
+                            <li>Popup informasi buah dan sayuran.</li>
+                            <li>Sistem skor selama permainan.</li>
+                            <li>Win Panel ketika seluruh misi berhasil diselesaikan.</li>
+                            <li>Tampilan antarmuka bertema kebun yang ramah anak.</li>
+                        </ul>
+
+                    </div>
+
+                    <div class="project-feature-card">
+
+                        <h3>Teknologi yang Digunakan</h3>
+
+                        <ul>
+                            <li>Unity 2021.3 LTS</li>
+                            <li>Bahasa Pemrograman C#</li>
+                            <li>Android Build Support</li>
+                            <li>Adobe Photoshop / Canva (Desain Asset)</li>
+                        </ul>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+    <section id="play" class="project-section">
+        <div class="container">
+            <div class="project-text">
+                <h2>Download Game</h2>
+                <p>
+                    Silakan klik tombol di bawah ini untuk mengunduh dan mencoba game Fruit & Veggie Adventure versi Android (.APK).
+                </p>
+                <a href="https://drive.google.com/drive/folders/1jEObkP6AZ_g5lyiTdOtmQVWX3K4srfZN?usp=sharing" target="_blank" rel="noopener" class="button primary">
+                    Download APK
+                </a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+    <script>
+        const slider = document.getElementById('previewSlider');
+        const prevButton = document.querySelector('.slider-button.prev');
+        const nextButton = document.querySelector('.slider-button.next');
+
+        if (slider && prevButton && nextButton) {
+            function scrollSlide(direction) {
+                const slide = slider.querySelector('.slide-card');
+                if (!slide) return;
+                const slideGap = parseInt(getComputedStyle(slider).gap, 10) || 20;
+                const offset = slide.offsetWidth + slideGap;
+                slider.scrollBy({ left: direction * offset, behavior: 'smooth' });
+            }
+
+            prevButton.addEventListener('click', () => scrollSlide(-1));
+            nextButton.addEventListener('click', () => scrollSlide(1));
+        }
+    </script>
+
+</body>
+</html>
+

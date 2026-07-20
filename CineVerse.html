@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineVerse — Movie Discovery App | Devira Nurianti</title>
+
+    <link rel="stylesheet" href="style.css">
+
+    <style>
+
+        body{
+            margin:0;
+            font-family: 'Poppins', sans-serif;
+            background:#f7f5ff;
+            color:#1e1e1e;
+        }
+
+        .container{
+            width:90%;
+            max-width:1300px;
+            margin:auto;
+        }
+
+        /* HEADER */
+
+        .site-header{
+            background:#fff;
+            padding:20px 0;
+            border-bottom:1px solid #eee;
+        }
+
+        .header-inner{
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+        }
+
+        .brand-title{
+            font-size:28px;
+            font-weight:700;
+        }
+
+        .brand-subtitle{
+            color:#666;
+            font-size:15px;
+        }
+
+        .site-nav{
+            display:flex;
+            gap:30px;
+        }
+
+        .site-nav a{
+            text-decoration:none;
+            color:#444;
+            font-weight:500;
+        }
+
+        .site-nav a.active{
+            color:#6c4df6;
+        }
+
+        /* HERO */
+
+        .project-hero{
+            padding:80px 0;
+        }
+
+        .project-hero-grid{
+            display:grid;
+            grid-template-columns:0.9fr 1.1fr;
+            gap:50px;
+            align-items:center;
+        }
+
+        .project-badge{
+            display:inline-block;
+            padding:10px 20px;
+            border-radius:50px;
+            background:#e8ddff;
+            color:#6c4df6;
+            font-weight:600;
+            margin-bottom:25px;
+        }
+
+        .project-hero h1{
+            font-size:64px;
+            line-height:1.1;
+            margin-bottom:25px;
+        }
+
+        .project-lead{
+            color:#555;
+            line-height:1.9;
+            font-size:18px;
+        }
+
+        .hero-actions{
+            margin-top:35px;
+            display:flex;
+            gap:20px;
+        }
+
+        .button{
+            padding:16px 28px;
+            border-radius:14px;
+            text-decoration:none;
+            font-weight:600;
+            transition:.3s;
+        }
+
+        .button.primary{
+            background:linear-gradient(135deg, #7c3aed, #6366f1);
+            color:#fff;
+            box-shadow:0 10px 24px rgba(99, 102, 241, 0.22);
+        }
+
+        .button.secondary{
+            background:#f7f6ff;
+            color:#5b49f5;
+            border:1px solid rgba(99, 102, 241, 0.18);
+        }
+
+        .button:hover{
+            transform:translateY(-1px);
+            box-shadow:0 12px 28px rgba(99, 102, 241, 0.18);
+        }
+
+        /* IMAGE PANEL */
+
+        .project-preview-panel{
+            position:relative;
+            background:#efebff;
+            padding:28px;
+            border-radius:35px;
+            box-shadow:0 12px 34px rgba(0,0,0,0.08);
+            overflow:hidden;
+            max-width:560px;
+            margin:auto;
+        }
+
+        .project-preview-slider{
+            display:flex;
+            gap:20px;
+            overflow-x:auto;
+            padding-bottom:12px;
+            scroll-snap-type:x mandatory;
+            scroll-snap-padding:0 28px;
+            scroll-behavior:smooth;
+            -webkit-overflow-scrolling:touch;
+            touch-action: pan-x;
+        }
+
+        .project-preview-slider::-webkit-scrollbar {
+            height: 10px;
+        }
+
+        .project-preview-slider::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.35);
+            border-radius: 999px;
+        }
+
+        .slide-card{
+            min-width:300px;
+            width:300px;
+            flex:0 0 auto;
+            border-radius:24px;
+            overflow:hidden;
+            background:#fff;
+            box-shadow:0 18px 40px rgba(15,23,42,0.06);
+            scroll-snap-align:center;
+            scroll-snap-stop:always;
+        }
+
+        .slide-card img{
+            width:100%;
+            height:600px;
+            object-fit:contain;
+            display:block;
+        }
+
+        .project-image-caption{
+            margin-top:18px;
+            color:#555;
+            font-size:0.95rem;
+            text-align:right;
+            font-weight:600;
+        }
+
+        .slider-button {
+            position:absolute;
+            top:50%;
+            transform:translateY(-50%);
+            width:44px;
+            height:44px;
+            border:none;
+            border-radius:50%;
+            background:rgba(255,255,255,0.9);
+            box-shadow:0 10px 24px rgba(15,23,42,0.14);
+            color:#4f3ff6;
+            font-size:1.1rem;
+            cursor:pointer;
+            z-index:2;
+        }
+
+        .slider-button.prev {
+            left:18px;
+        }
+
+        .slider-button.next {
+            right:18px;
+        }
+
+        .slider-button:hover {
+            transform:translateY(-50%) scale(1.04);
+        }
+
+        /* DETAIL */
+
+        .project-section{
+            padding:60px 0 100px;
+        }
+
+        .project-info-grid{
+            display:grid;
+            grid-template-columns:1fr 1fr;
+            gap:30px;
+        }
+
+        .project-text,
+        .project-feature-card{
+            background:#fff;
+            padding:35px;
+            border-radius:25px;
+            box-shadow:0 5px 20px rgba(0,0,0,0.05);
+        }
+
+        .project-text h2,
+        .project-feature-card h3{
+            margin-top:0;
+            color:#6c4df6;
+        }
+
+        .project-text p{
+            line-height:1.9;
+            color:#555;
+        }
+
+        .project-feature-card ul{
+            padding-left:20px;
+            line-height:2;
+            color:#555;
+        }
+
+        .project-list{
+            display:flex;
+            flex-direction:column;
+            gap:25px;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width:992px){
+
+            .project-hero-grid,
+            .project-info-grid{
+                grid-template-columns:1fr;
+            }
+
+            .project-hero h1{
+                font-size:42px;
+            }
+
+        }
+
+    </style>
+
+</head>
+<body>
+
+<header class="site-header">
+
+    <div class="container header-inner">
+
+        <div class="brand">
+            <div class="brand-title">Devira Nurianti</div>
+            <div class="brand-subtitle">Mobile App & UI/UX Designer</div>
+        </div>
+
+        <nav class="site-nav">
+            <a href="index.html#home">Home</a>
+            <a href="index.html#portfolio" class="active">Portofolio</a>
+            <a href="index.html#contact">Kontak</a>
+        </nav>
+
+    </div>
+
+</header>
+
+<main>
+
+    <!-- HERO -->
+    <section class="project-hero">
+
+        <div class="container project-hero-grid">
+
+            <div>
+
+                <div class="project-badge">
+                    Mobile App Project
+                </div>
+
+                <h1>
+                    CineVerse — Movie Discovery App
+                </h1>
+
+                <p class="project-lead">
+                    Aplikasi mobile untuk menemukan dan menjelajahi film dengan data real-time
+                    dari TMDB. Menyajikan rekomendasi, detail film, genre, rating, dan pencarian.
+                </p>
+
+                <div class="hero-actions">
+
+                    <a href="index.html#portfolio" class="button secondary">
+                        Kembali ke Portofolio
+                    </a>
+
+                    <a href="#details" class="button primary">
+                        Detail Proyek
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="project-preview-panel">
+                <button class="slider-button prev" type="button" aria-label="Sebelumnya">←</button>
+                <button class="slider-button next" type="button" aria-label="Berikutnya">→</button>
+                <div class="project-preview-slider" id="previewSlider">
+                    <div class="slide-card">
+                        <img src="images/80aa8372-51cc-478c-868c-9aa43550eff0.jpg" alt="Screenshot Home CineVerse" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/d57d5c09-776c-413a-9a35-989689d211e1.jpg" alt="Screenshot Search CineVerse" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/70b04bb8-80aa-4ad7-a9b4-9fb7de85e11e.jpg" alt="Screenshot Detail Film CineVerse" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/54ab2499-ee66-4950-95aa-886b5fda1e84.jpg" alt="Screenshot Genre CineVerse" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/ec14287a-6c95-4236-a605-6030bde2c159.jpg" alt="Screenshot CineVerse tambahan 1" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/a72142e2-b417-401a-9afa-474ab6c16a57.jpg" alt="Screenshot CineVerse tambahan 2" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/b661e49d-deba-4a32-8b32-02c2b8203c32.jpg" alt="Screenshot CineVerse tambahan 3" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/82162a86-f182-4217-ac83-fad1b8d4e52f.jpg" alt="Screenshot CineVerse tambahan 4" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/ecebbf62-8bab-4e21-ae4a-7346c01fd652.jpg" alt="Screenshot CineVerse tambahan 5" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/73d403cb-8649-440a-8245-a7a65a9171cf.jpg" alt="Screenshot CineVerse tambahan 6" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/83b3fab1-0500-4c5f-b1de-fd69bcb39321.jpg" alt="Screenshot CineVerse tambahan 7" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/bf5ade2b-fcf0-4e7f-b11d-fa1d83de50dd.jpg" alt="Screenshot CineVerse tambahan 8" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/93c8cfb3-083a-4033-bf4f-0970245ff7f4.jpg" alt="Screenshot CineVerse tambahan 9" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/5231713b-533b-4cae-9599-878c92bbfab4.jpg" alt="Screenshot CineVerse tambahan 10" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/480e9f75-3113-40af-bf45-13220a7f2006.jpg" alt="Screenshot CineVerse tambahan 11" />
+                    </div>
+                    <div class="slide-card">
+                        <img src="images/6a24bf29-2e7a-4393-b09c-819c6d65af60.jpg" alt="Screenshot CineVerse tambahan 12" />
+                    </div>
+                </div>
+                <div class="project-image-caption">Geser atau klik panah untuk melihat screenshot aplikasi</div>
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- DETAIL -->
+    <section id="details" class="project-section">
+
+        <div class="container">
+
+            <div class="project-info-grid">
+
+                <div class="project-text">
+
+                    <h2>Ringkasan Proyek</h2>
+
+                    <p>
+                        CineVerse adalah aplikasi mobile discovery film yang dibuat dengan Flutter.
+                        Aplikasi ini terhubung ke TMDB API untuk menampilkan film terbaru, populer,
+                        sedang tayang, dan yang akan datang secara real-time.
+                    </p>
+
+                </div>
+
+                <div class="project-list">
+
+                    <div class="project-feature-card">
+
+                        <h3>Fitur Desain</h3>
+
+                        <ul>
+                            <li>Trending Movies</li>
+                            <li>Popular Movies</li>
+                            <li>Now Playing</li>
+                            <li>Upcoming Movies</li>
+                            <li>Search Film</li>
+                            <li>Rating Film</li>
+                            <li>Detail Film</li>
+                            <li>Genre & Kategori</li>
+                            <li>Sinopsis</li>
+                            <li>Trailer Film</li>
+                        </ul>
+
+                    </div>
+
+                    <div class="project-feature-card">
+
+                        <h3>Tools yang Digunakan</h3>
+
+                        <p>
+                            Flutter, Dart, REST API, TMDB API, Android Studio, dan VS Code.
+                        </p>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    </main>
+
+    <script>
+        const slider = document.getElementById('previewSlider');
+        const prevButton = document.querySelector('.slider-button.prev');
+        const nextButton = document.querySelector('.slider-button.next');
+
+        function scrollSlide(direction) {
+            const slide = slider.querySelector('.slide-card');
+            if (!slide) return;
+            const slideGap = parseInt(getComputedStyle(slider).gap, 10) || 20;
+            const offset = slide.offsetWidth + slideGap;
+            slider.scrollBy({ left: direction * offset, behavior: 'smooth' });
+        }
+
+        prevButton.addEventListener('click', () => scrollSlide(-1));
+        nextButton.addEventListener('click', () => scrollSlide(1));
+    </script>
+
+</body>
+</html>
+
