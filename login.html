@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Devira Nurianti | Portfolio</title>
+
+    <!-- FONT -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- ================= HEADER ================= -->
+
+<header class="site-header">
+  <div class="container header-inner">
+
+        <div class="brand">
+            <div class="brand-title">Devira Nurianti</div>
+            <div class="brand-subtitle">
+                TRM Student | Web & Interactive Developer
+            </div>
+        </div>
+
+        <button class="mobile-menu-toggle" aria-label="Buka menu" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
+        <nav class="site-nav">
+            <a href="#home" class="active">Home</a>
+            <a href="#about">Tentang Saya</a>
+            <a href="#portfolio" id="portfolioLink">Portofolio</a>
+            <a href="#skills">Skill</a>
+            <a href="#contact">Kontak</a>
+        </nav>
+
+    </div>
+</header>
+
+<section id="loginSection" class="login-section">
+  <div class="login-panel">
+    <h2>Masuk ke Portfolio</h2>
+
+    <form id="loginForm" autocomplete="off" novalidate>
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" placeholder="email@domain.com" required>
+
+      <label for="password">Password</label>
+      <input id="password" name="password" type="password" placeholder="••••••••" required>
+
+      <div class="login-buttons">
+        <button type="submit" class="button primary">Masuk</button>
+        <button type="button" class="button secondary" id="guestBtn">Masuk Sebagai Tamu</button>
+      </div>
+
+      <p class="note">Demo login. Setelah masuk, konten utama akan tampil.</p>
+    </form>
+  </div>
+</section>
+
+<div id="appContent">
+  <main>
+    <!-- ================= HERO ================= -->
+
+    <section id="home" class="hero-section animate-up">
+
+        <div class="container hero-grid">
+
+            <div class="hero-copy">
+
+                <span class="hero-label">Halo, saya</span>
+
+                <h1>Devira Nurianti</h1>
+
+                <p class="hero-subtitle">Mahasiswa Teknologi Rekayasa Multimedia</p>
+
+                <p class="hero-description">
+                    Saya berfokus pada pengembangan website, UI/UX design,
+                    dan media interaktif. Aktif membuat proyek sebagai
+                    portofolio untuk terus belajar dan berkembang.
+                </p>
+
+                <div class="hero-actions">
+                    <a href="#portfolio" class="button primary">Lihat Portofolio</a>
+                    <a href="#contact" class="button secondary">Hubungi Saya</a>
+                </div>
+
+            </div>
+
+            <div class="hero-visual">
+
+                <div class="hero-card">
+
+                    <img src="images/laptop.png"
+                         alt="Laptop"
+                         class="hero-image">
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= ABOUT ================= -->
+
+    <section id="about" class="section about-section animate-up">
+
+        <div class="container about-grid">
+
+            <!-- IMAGE -->
+            <div class="about-image-card">
+
+                <img src="images/gitu.jpeg"
+                     alt="Foto Devira">
+
+            </div>
+
+            <!-- CONTENT -->
+            <div class="about-content">
+
+                <div class="section-heading">
+                    <h2>Tentang Saya</h2>
+                </div>
+
+                <p>
+                    Saya adalah mahasiswa Teknologi Rekayasa Multimedia yang memiliki minat dalam pengembangan website, desain antarmuka (UI/UX), serta media interaktif. Saya terbiasa menggunakan teknologi seperti Laravel, HTML, CSS, JavaScript, serta tools desain seperti Figma dalam pengembangan proyek digital.
+
+Saya berpengalaman mengerjakan proyek baik secara individu maupun dalam tim, dengan fokus pada pengembangan solusi yang fungsional, menarik secara visual, dan sesuai kebutuhan pengguna. Saya memiliki komitmen untuk terus belajar dan mengembangkan kemampuan di bidang teknologi kreatif.
+                </p>
+
+                <p>
+                    Saya senang mempelajari hal baru, mampu bekerja
+                    individu maupun tim, dan memiliki semangat tinggi
+                    untuk berkembang di bidang teknologi kreatif.
+                </p>
+
+                <!-- FEATURE -->
+                <div class="feature-grid">
+
+                    <div class="feature-card">
+                        <span class="feature-icon">&lt;/&gt;</span>
+                        <div>
+                            <h3>Web Programmer</h3>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-icon">🖌️</span>
+                        <div>
+                            <h3>Web Designer</h3>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-icon">✏️</span>
+                        <div>
+                            <h3>UI/UX Design</h3>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-icon">📱</span>
+                        <div>
+                            <h3>Mobile Interactive App</h3>
+                        </div>
+                    </div>
+
+                    <div class="feature-card">
+                        <span class="feature-icon">▶️</span>
+                        <div>
+                            <h3>Video Editing</h3>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= PORTFOLIO ================= -->
+
+    <section id="portfolio" class="section portfolio-section animate-up">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Portofolio</h2>
+            </div>
+
+            <div class="portfolio-grid">
+
+                <!-- CARD 1 -->
+                <article class="portfolio-card">
+
+                    <div class="portfolio-tag">
+                        Web Development
+                    </div>
+
+                    <h3>Perpustakaan Digital</h3>
+
+                    <p>
+                        Website perpustakaan digital berbasis Laravel
+                        dengan fitur login user, CRUD buku,
+                        dashboard admin, dan sistem peminjaman.
+                    </p>
+
+                    <p class="portfolio-foot">
+                        Laravel, PHP, MySQL, Bootstrap
+                    </p>
+
+                    <a href="project-website-pemesanan.html"
+                       class="card-link">
+                        Lihat Proyek
+                    </a>
+
+                </article>
+
+                <!-- CARD 2 -->
+                <article class="portfolio-card">
+
+                    <div class="portfolio-tag">
+                        Web Designer
+                    </div>
+
+                    <h3>Website Portfolio Modern</h3>
+
+                    <p>
+                        Perancangan website portfolio modern
+                        dengan tampilan clean, responsif,
+                        dan user interface menarik.
+                    </p>
+
+                    <p class="portfolio-foot">
+                        HTML, CSS, Responsive Design
+                    </p>
+
+                    <a href="project-uiux.html"
+                       class="card-link">
+                        Lihat Proyek
+                    </a>
+
+                </article>
+
+                <!-- CARD 3 -->
+                <article class="portfolio-card">
+
+                    <div class="portfolio-tag">
+                        AR Education
+                    </div>
+
+                    <h3>AR Anatomi Manusia</h3>
+
+                    <p>
+                        Desain konsep aplikasi edukasi Augmented Reality
+                         untuk pembelajaran anatomi manusia secara interaktif
+                        yang dibuat menggunakan Figma sebagai prototype UI/UX.
+                    </p>
+
+                    <p class="portfolio-foot">
+                         Figma, UI/UX Design, Mobile Prototype
+                    </p>
+
+                    <a href="project-tara.html"
+                       class="card-link">
+                        Lihat Proyek
+                    </a>
+
+                </article>
+
+                <!-- CARD 4 -->
+                <article class="portfolio-card">
+
+                    <div class="portfolio-tag">
+                        UI/UX Design
+                    </div>
+
+                    <h3>BrewSpace Cafe Finder</h3>
+
+                    <p>
+                        Desain aplikasi mobile pencarian cafe
+                        dengan tampilan aesthetic coffee style
+                        menggunakan Figma dan Flutter.
+                    </p>
+
+                    <p class="portfolio-foot">
+                        Figma, Flutter, Prototyping
+                    </p>
+
+                    <a href="projek-mobile.html"
+                       class="card-link">
+                        Lihat Proyek
+                    </a>
+
+                </article>
+
+                <!-- CARD 5 -->
+                <article class="portfolio-card">
+
+                    <div class="portfolio-tag">
+                        Video Editing
+                    </div>
+
+                    <h3>Creative Video Content</h3>
+
+                    <p>
+                        Editing video kreatif untuk media sosial,
+                        cinematic video, dan konten promosi
+                        dengan transisi modern.
+                    </p>
+
+                    <p class="portfolio-foot">
+                        CapCut, Premiere Pro, VN Editor
+                    </p>
+
+                    <a href="project-3d-vr.html"
+                       class="card-link">
+                        Lihat Proyek
+                    </a>
+
+                </article>
+
+                <!-- CARD 6 -->
+                <article class="portfolio-card">
+
+                    <div class="portfolio-tag">
+                        CineVerse — Movie Discovery App
+                    </div>
+
+                    <h3>Project Mobile App</h3>
+
+                    <p>
+                        Aplikasi mobile berbasis Flutter yang terintegrasi dengan TMDB API untuk menampilkan film trending, populer, pencarian film, detail film, rating, genre, dan sinopsis.
+                    </p>
+
+                    <p class="portfolio-foot">
+                        Flutter, Dart, REST API, TMDB API
+                    </p>
+
+                    <a href="CineVerse.html"
+                       class="card-link">
+                        Lihat Proyek
+                    </a>
+
+                </article>
+
+                <!-- CARD 7 -->
+                <article class="portfolio-card">
+
+                    <div class="portfolio-tag">
+                        Game Development
+                    </div>
+
+                    <h3>Fruit & Veggie Adventure</h3>
+
+                    <p>
+                        Game edukasi interaktif bertema buah dan sayuran yang dirancang
+        untuk memberikan pengalaman bermain sambil belajar melalui gameplay
+        yang menyenangkan dan interaktif.
+                    </p>
+
+                    <p class="portfolio-foot">
+                        Unity, C#, UI/UX Game, Interactive Design
+                    </p>
+
+                    <a href="game.html"
+                       class="card-link">
+                        Lihat Proyek
+                    </a>
+
+                </article>
+
+                <!-- CARD 8 -->
+                <article class="portfolio-card">
+
+                    <div class="portfolio-tag">
+                        Augmented Reality Education
+                    </div>
+
+                    <h3>AR Anatomi Tubuh Manusia</h3>
+
+                    <p>
+                        Aplikasi pembelajaran berbasis Augmented Reality yang membantu
+                        pengguna mempelajari anatomi tubuh manusia melalui visualisasi
+                        model 3D organ secara interaktif dan edukatif.
+                    </p>
+
+                    <p class="portfolio-foot">
+                        Unity, C#, Vuforia Engine, Figma, 3D & AR
+                    </p>
+
+                    <a href="AR.html"
+                       class="card-link">
+                        Lihat Proyek
+                    </a>
+
+                </article>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= SKILLS ================= -->
+
+    <section id="skills" class="section skills-section animate-up">
+
+        <div class="container">
+
+            <div class="section-heading">
+                <h2>Skill</h2>
+            </div>
+
+            <div class="skills-grid">
+
+                <div class="skill-card">
+                    <div class="skill-icon">🌐</div>
+                    <h3>HTML & CSS</h3>
+                    <p>Membuat website modern dan responsif.</p>
+
+                    <div class="skill-level">
+                        <div class="skill-bar" style="width: 90%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">⚡</div>
+                    <h3>JavaScript</h3>
+                    <p>Membuat website lebih interaktif.</p>
+
+                    <div class="skill-level">
+                        <div class="skill-bar" style="width: 85%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🐘</div>
+                    <h3>PHP & Laravel</h3>
+                    <p>Pengembangan backend website.</p>
+
+                    <div class="skill-level">
+                        <div class="skill-bar" style="width: 85%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🎨</div>
+                    <h3>Figma</h3>
+                    <p>Mendesain UI/UX modern dan user friendly.</p>
+
+                    <div class="skill-level">
+                        <div class="skill-bar" style="width: 88%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🎥</div>
+                    <h3>Video Editing</h3>
+                    <p>Membuat dan mengedit video kreatif.</p>
+
+                    <div class="skill-level">
+                        <div class="skill-bar" style="width: 82%;"></div>
+                    </div>
+                </div>
+
+                <div class="skill-card">
+                    <div class="skill-icon">🎮</div>
+                    <h3>Unity</h3>
+                    <p>Pembuatan media interaktif 3D dan AR.</p>
+
+                    <div class="skill-level">
+                        <div class="skill-bar" style="width: 80%;"></div>
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <!-- ================= CONTACT ================= -->
+
+    <section id="contact" class="section collaborate-section animate-up">
+
+        <div class="container collaborate-grid">
+
+            <!-- TEXT -->
+            <div>
+
+                <h2>Mari Berkolaborasi!</h2>
+
+                <p>
+                    Terbuka untuk kesempatan magang,
+                    freelance, dan proyek kreatif lainnya.
+                </p>
+
+            </div>
+
+            <!-- CONTACT -->
+            <div class="contact-card">
+
+                <h3>Kontak Saya</h3>
+
+                    <div class="contact-item">
+                    <span>📧</span>
+                    <a href="https://mail.google.com/mail/?view=cm&fs=1&to=deviranurianti@gmail.com" target="_blank" rel="noopener noreferrer">
+                        Kirim Email
+                    </a>
+                </div>
+
+                <div class="contact-item">
+                    <span>📞</span>
+                    <a href="https://wa.me/qr/73N7Q6TLWQPTN1" target="_blank" rel="noopener noreferrer">
+                        Chat via WhatsApp
+                    </a>
+                </div>
+
+                <div class="contact-item">
+                    <span>📍</span>
+                    <a href="https://maps.app.goo.gl/XEgpMrG2TJnc5qhF8" target="_blank" rel="noopener noreferrer">
+                        blk.bumi menteng asri rt 03 rw 011 kel menteng 
+                    </a>
+                </div>
+
+                <div class="contact-item">
+                    <span>📷</span>
+                    <a href="https://www.instagram.com/deviranurianti_29/" target="_blank" rel="noopener noreferrer">
+                        Instagram
+                    </a>
+                </div>
+
+            </div>
+
+        </div>
+
+    </section>
+
+</main>
+
+  </div>
+</div>
+
+<script>
+  (function() {
+    const STORAGE_KEY = 'devira.loggedIn';
+    const loginSection = document.getElementById('loginSection');
+    const appContent = document.getElementById('appContent');
+    const openLogin = document.getElementById('openLogin');
+    const form = document.getElementById('loginForm');
+    const guestBtn = document.getElementById('guestBtn');
+
+    function showLogin() {
+      loginSection.style.display = 'flex';
+      appContent.style.display = 'none';
+    }
+
+    function showApp() {
+      loginSection.style.display = 'none';
+      appContent.style.display = 'block';
+    }
+
+    function setLoggedIn() {
+      localStorage.setItem(STORAGE_KEY, '1');
+    }
+
+    if (localStorage.getItem(STORAGE_KEY) === '1') {
+      showApp();
+    } else {
+      showLogin();
+    }
+
+    openLogin?.addEventListener('click', function(e) {
+      e.preventDefault();
+      showLogin();
+    });
+
+    form.addEventListener('submit', function(e) {
+      e.preventDefault();
+      if (!form.email.value.trim() || !form.password.value.trim()) {
+        alert('Isi email dan password.');
+        return;
+      }
+      setLoggedIn();
+      showApp();
+    });
+
+    guestBtn.addEventListener('click', function() {
+      setLoggedIn();
+      showApp();
+    });
+  })();
+</script>
+</body>
+</html>
