@@ -149,7 +149,7 @@
         <h1>Building<br>Digital Experiences <span>That Inspire</span></h1>
         <p>Masuk untuk melihat portofolio lengkap dan pengalaman kerja profesional dalam desain web modern.</p>
         <div class="hero-actions">
-          <a href="home.html" class="btn primary">Initiate Contact</a>
+          <a href="home.html" class="btn primary">Masuk</a>
           <a href="home.html#projects" class="btn secondary">View Projects</a>
         </div>
       </section>
@@ -208,12 +208,18 @@
       const guestBtn = document.getElementById('guestBtn');
       const backBtn = document.getElementById('backBtn');
 
+      function goTo(target) {
+        window.location.href = target || 'home.html';
+      }
+
       function getRedirect() {
         return new URLSearchParams(window.location.search).get('redirect') || 'home.html';
       }
 
-      function goTo(target) {
-        window.location.href = target;
+      if (backBtn) {
+        backBtn.addEventListener('click', function() {
+          window.location.href = 'home.html';
+        });
       }
 
       function setLoggedIn() {
@@ -238,12 +244,6 @@
         guestBtn.addEventListener('click', function() {
           setLoggedIn();
           goTo(redirectTarget);
-        });
-      }
-
-      if (backBtn) {
-        backBtn.addEventListener('click', function() {
-          window.location.href = 'home.html';
         });
       }
     })();
