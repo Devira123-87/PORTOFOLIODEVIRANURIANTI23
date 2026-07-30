@@ -657,3 +657,63 @@ textarea {
     padding: 15px 18px;
   }
 }
+/* ===== MOBILE RESPONSIVE ===== */
+@media (max-width: 768px) {
+
+  .container{
+    width: calc(100% - 24px);
+  }
+
+  .about-grid,
+  .portfolio-grid,
+  .skills-grid,
+  .collaborate-grid{
+    grid-template-columns: 1fr;
+    gap: 24px;
+  }
+
+  .feature-grid{
+    grid-template-columns: 1fr;
+  }
+
+  .portfolio-card,
+  .skill-card,
+  .contact-card{
+    width: 100%;
+    padding: 22px;
+  }
+
+  .hero-copy{
+    text-align: center;
+  }
+
+  .hero-actions{
+    justify-content: center;
+  }
+
+  .hero-copy h1{
+    font-size: 2.4rem;
+  }
+
+  .hero-description{
+    font-size: 15px;
+  }
+
+  .about-image-card{
+    width: 280px;
+    margin: auto;
+  }
+
+  .site-nav{
+    justify-content: center;
+  }
+
+  .button{
+    width: 100%;
+  }
+
+  img{
+    max-width:100%;
+    height:auto;
+  }
+}
