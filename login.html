@@ -149,8 +149,8 @@
         <h1>Building<br>Digital Experiences <span>That Inspire</span></h1>
         <p>Masuk untuk melihat portofolio lengkap dan pengalaman kerja profesional dalam desain web modern.</p>
         <div class="hero-actions">
-          <a href="login.html#contact" class="btn primary">Initiate Contact</a>
-          <a href="login.html#projects" class="btn secondary">View Projects</a>
+          <a href="home.html" class="btn primary">Initiate Contact</a>
+          <a href="home.html#projects" class="btn secondary">View Projects</a>
         </div>
       </section>
 
@@ -199,7 +199,7 @@
     </div>
   </section>
 
-  <a href="login.html" class="login-link">Masuk</a>
+  <a href="home.html" class="login-link">Masuk</a>
 
   <script>
     (function() {
@@ -209,12 +209,11 @@
       const backBtn = document.getElementById('backBtn');
 
       function getRedirect() {
-        return new URLSearchParams(window.location.search).get('redirect') || 'login.html';
+        return new URLSearchParams(window.location.search).get('redirect') || 'home.html';
       }
 
       function goTo(target) {
-        const decoded = decodeURIComponent(target);
-        window.location.href = decoded;
+        window.location.href = target;
       }
 
       function setLoggedIn() {
@@ -223,44 +222,31 @@
 
       const redirectTarget = getRedirect();
 
-      form.addEventListener('submit', function(e) {
-        e.preventDefault();
-        if (!form.email.value.trim() || !form.password.value.trim()) {
-          alert('Isi email dan password.');
-          return;
-        }
-        setLoggedIn();
-        goTo(redirectTarget);
-      });
+      if (form) {
+        form.addEventListener('submit', function(e) {
+          e.preventDefault();
+          if (!form.email.value.trim() || !form.password.value.trim()) {
+            alert('Isi email dan password.');
+            return;
+          }
+          setLoggedIn();
+          goTo(redirectTarget);
+        });
+      }
 
-      guestBtn.addEventListener('click', function() {
-        setLoggedIn();
-        goTo(redirectTarget);
-      });
+      if (guestBtn) {
+        guestBtn.addEventListener('click', function() {
+          setLoggedIn();
+          goTo(redirectTarget);
+        });
+      }
 
-      backBtn.addEventListener('click', function() {
-        window.location.href = 'login.html';
-      });
+      if (backBtn) {
+        backBtn.addEventListener('click', function() {
+          window.location.href = 'home.html';
+        });
+      }
     })();
-
-    const LOGIN_KEY = 'devira.loggedIn';
-    const current = location.pathname.split('/').pop();
-
-    document.querySelectorAll('a[href]').forEach(link => {
-      const href = link.getAttribute('href');
-      if (!href) return;
-      if (href.startsWith('http') || href.startsWith('mailto:') || href.startsWith('tel:')) return;
-      if (href === 'login.html') return;
-      if (href.startsWith('#')) return;
-
-      link.addEventListener('click', event => {
-        if (localStorage.getItem(LOGIN_KEY) !== '1') {
-          event.preventDefault();
-          const target = encodeURIComponent(href);
-          location.href = `login.html?redirect=${target}`;
-        }
-      });
-    });
   </script>
 </body>
 </html>
